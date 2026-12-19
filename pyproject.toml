@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "strict-output-diff"
+version = "0.1.0"
+description = "Show a structured output that a previous JSON consumer would reject"
+requires-python = ">=3.10"
+readme = "README.md"
+license = "MIT"
+dependencies = []
+
+[project.scripts]
+strict-output-diff = "strict_output_diff:main"
+
+[tool.setuptools]
+py-modules = ["strict_output_diff"]
+
+[project.urls]
+Repository = "https://github.com/projetocortesoficial/strict-output-diff"
+Issues = "https://github.com/projetocortesoficial/strict-output-diff/issues"
