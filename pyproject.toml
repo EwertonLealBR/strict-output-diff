@@ -18,5 +18,5 @@ strict-output-diff = "strict_output_diff:main"
 py-modules = ["strict_output_diff"]
 
 [project.urls]
-Repository = "https://github.com/projetocortesoficial/strict-output-diff"
-Issues = "https://github.com/projetocortesoficial/strict-output-diff/issues"
+Repository = "https://github.com/EwertonLealBR/strict-output-diff"
+Issues = "https://github.com/EwertonLealBR/strict-output-diff/issues"
