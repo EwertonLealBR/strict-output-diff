@@ -26,6 +26,15 @@ python strict_output_diff.py examples/reader.json examples/narrow.json --json
 
 Always put the **reader first**. Compare both ways for bidirectional rollouts. Add `--json` for automation. Exit 0 means compatible under the subset below, 1 means a verified counterexample, 2 means unsupported schema or input error. The default displays field paths only. `--show-witness` can also reveal literals from your schema. Keep private schemas out of public logs.
 
+## Shared build logs
+
+```sh
+python strict_output_diff.py examples/reader.json examples/writer.json --json --redact
+# {"compatible": false, "code": "outside-enum"}
+```
+
+The command exits 1. Use `--redact` to omit property names and example values from the comparison report. Requesting both `--redact` and `--show-witness` is an error. Spell out long flags in full. Redaction does not hide command lines logged by your shell.
+
 ## Using the library
 
 ```python

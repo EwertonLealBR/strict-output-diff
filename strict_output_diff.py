@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import argparse
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass
 from decimal import Decimal
 import json
 import math
@@ -226,11 +226,13 @@ def read(path):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("reader", help="schema enforced by the consuming application")
     parser.add_argument("writer", help="schema used for model output")
     parser.add_argument("--json", action="store_true")
-    parser.add_argument("--show-witness", action="store_true", help="include synthetic values and schema literals")
+    output = parser.add_mutually_exclusive_group()
+    output.add_argument("--show-witness", action="store_true", help="include synthetic values and schema literals")
+    output.add_argument("--redact", action="store_true", help="omit property paths and values")
     args = parser.parse_args(argv)
     try:
         result = compare(read(args.reader), read(args.writer))
@@ -242,13 +244,15 @@ def main(argv=None):
         return 2
     report = {"compatible": result is None}
     if result:
-        report.update(asdict(result))
-        if not args.show_witness:
-            del report["witness"]
+        report["code"] = result.code
+        if not args.redact:
+            report["path"] = result.path
+        if args.show_witness:
+            report["witness"] = result.witness
     if args.json:
         print(json.dumps(report))
     elif result:
-        print(f"{result.code} at {json.dumps(result.path)}")
+        print(result.code if args.redact else f"{result.code} at {json.dumps(result.path)}")
         if args.show_witness:
             print(json.dumps(result.witness))
     else:

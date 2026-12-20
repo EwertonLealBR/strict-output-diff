@@ -23,6 +23,15 @@ python strict_output_diff.py examples/reader.json examples/narrow.json --json
 
 Aqui o modelo só pode devolver `sent`, um valor aceito pelo leitor. A ordem importa. O primeiro caminho identifica o esquema de quem recebe, o segundo identifica o de quem produz. Para testar a volta à versão anterior, inverta os caminhos.
 
+## Registros compartilhados
+
+```sh
+python strict_output_diff.py examples/reader.json examples/writer.json --json --redact
+# {"compatible": false, "code": "outside-enum"}
+```
+
+O comando retorna 1. A opção `--redact` omite nomes de campos e valores de exemplo do relatório. Combinar `--redact` com `--show-witness` gera erro. Escreva as opções por inteiro. A opção não oculta comandos que o terminal registra por conta própria.
+
 ## Integração
 
 Use `from strict_output_diff import compare` e passe os dois dicionários a `compare(leitor, produtor)`. A função retorna `None` quando há compatibilidade no recorte aceito, ou a primeira diferença com código, caminho e exemplo. Contratos fora do recorte geram `Unsupported`. Rode `python -m unittest` para verificar.

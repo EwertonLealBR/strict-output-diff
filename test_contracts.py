@@ -22,6 +22,20 @@ integer = {"type": "integer"}
 
 
 class Comparison(unittest.TestCase):
+    def test_shared_log_mode_hides_names_and_never_enables_witness_by_prefix(self):
+        def run(*flags):
+            return subprocess.run([sys.executable, "strict_output_diff.py",
+                                   "examples/reader.json", "examples/writer.json", *flags],
+                                  cwd=Path(__file__).parent, capture_output=True, text=True)
+        for flags in (("--show",), ("--redact", "--show-witness")):
+            result = run(*flags)
+            self.assertEqual(result.returncode, 2)
+            self.assertEqual(result.stdout, "")
+        result = run("--json", "--redact")
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(json.loads(result.stdout), {"compatible": False, "code": "outside-enum"})
+        self.assertEqual(run("--redact").stdout.strip(), "outside-enum")
+
     def test_reader_direction(self):
         old = obj(value={"type": "string", "enum": ["a", "b"]})
         new = obj(value={"type": "string", "enum": ["a"]})
